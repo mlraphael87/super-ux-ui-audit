@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "product": "Ledgerly (fictional example)",
+    "date": "2026-12-09",
+    "auditor": "Super UX UI Audit (draft) — reviewed by designer",
+    "reviewer": "Example Reviewer",
+    "platform": "SaaS / web app",
+    "scope": "First run, Home, Invoices list, Expense approvals, Billing settings",
+    "inputs": "6 screenshots at 1440px (admin role), no mobile, no error states",
+    "business_goal": "Improve trial-to-paid activation (first invoice sent within 7 days)",
+    "summary": "Ledgerly's core screens are clean and fast to scan, but the path to the activation moment is blocked by a 6-question signup survey, and the invoices list hides overdue status. Three quick copy and layout fixes would remove most friction in the first session.",
+    "scores": {
+      "Usability": 3,
+      "Visual / UI": 4,
+      "Accessibility": 3,
+      "Content": 3,
+      "Navigation & IA": 4,
+      "States & feedback": 2,
+      "Modern UX": 3,
+      "AI experience": 2,
+      "Trust & ethics": 4
+    },
+    "slop_likelihood": "Medium",
+    "slop_signals": [
+      "S02: identical hero-metric tiles with green +12.5% pills (weak–strong)",
+      "S01: 'Supercharge your finance team' headline (strong)",
+      "S02: emoji icons in the setup checklist (strong)"
+    ],
+    "limitations": "Static screenshots only: hover, keyboard, loading and error behaviour not verified; real-data edge cases inferred.",
+    "include_slop": "reframe",
+    "include_consider": true
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "name": "Signup survey",
+      "description": "6-question onboarding survey after account creation",
+      "source": "01-signup.png"
+    },
+    {
+      "id": "S02",
+      "name": "Home dashboard",
+      "description": "KPI tiles, setup checklist, recent activity",
+      "source": "02-home.png"
+    },
+    {
+      "id": "S03",
+      "name": "Invoices list",
+      "description": "Table of invoices with status and amount",
+      "source": "03-invoices.png"
+    },
+    {
+      "id": "S04",
+      "name": "Expense approvals",
+      "description": "Queue of expenses awaiting approval",
+      "source": "04-approvals.png"
+    },
+    {
+      "id": "S05",
+      "name": "AI invoice drafting",
+      "description": "Side panel that drafts an invoice from a prompt",
+      "source": "05-ai-draft.png"
+    },
+    {
+      "id": "S06",
+      "name": "Billing settings",
+      "description": "Plan, seats, payment method",
+      "source": "06-billing.png"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "New users answer six survey questions before seeing the product",
+      "type": "UX",
+      "lens": "Usability",
+      "screens": [
+        "S01"
+      ],
+      "location": "Full screen — 'Tell us about your business' survey, step indicator '1 of 6'",
+      "evidence": "Six mandatory steps (company size, role, industry, tools used, goals, referral source) with no skip option.",
+      "impact": "Delays first value for every trial user; likely drop-off before activation, hurting the trial-to-paid goal.",
+      "principles": [
+        "Activation / time-to-value",
+        "Nielsen #7 Flexibility and efficiency"
+      ],
+      "severity": 3,
+      "severity_reason": "Every new user, on the activation path.",
+      "effort": "S",
+      "confidence": "High",
+      "priority": "Fix now",
+      "recommendation": "Keep only 'role' (it personalises the home); move the rest to a dismissible card after the first invoice is sent; infer company name from the email domain.",
+      "verify": "Check whether sales relies on these answers for lead routing before removing.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F02",
+      "title": "Overdue invoices look the same as new ones",
+      "type": "UX",
+      "lens": "Usability",
+      "screens": [
+        "S03"
+      ],
+      "location": "Status column",
+      "evidence": "'Pending', 'Open' and 'Due' share the same grey pill; no overdue indicator or due-date sort is visible.",
+      "impact": "Finance users scanning for what to chase must open invoices one by one; overdue items get missed.",
+      "principles": [
+        "Nielsen #1 Visibility of system status",
+        "Von Restorff effect"
+      ],
+      "severity": 3,
+      "severity_reason": "Daily task; directly affects cash collection.",
+      "effort": "S",
+      "confidence": "High",
+      "priority": "Fix now",
+      "recommendation": "Use Draft / Sent / Overdue / Paid; red-tinted Overdue pill with '12 days overdue'; default sort 'Overdue first'.",
+      "modern_alternative": "A 'Needs attention' smart view combining overdue and failed payments.",
+      "verify": "Confirm the backend states map to these four labels.",
+      "status": "confirmed",
+      "boxes": [
+        {
+          "screen": "S03",
+          "x": 55,
+          "y": 18,
+          "w": 12,
+          "h": 60
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Approvers open a menu for the action they take on most rows",
+      "type": "UX",
+      "lens": "Modern UX",
+      "screens": [
+        "S04"
+      ],
+      "location": "Row actions — three-dot menu",
+      "evidence": "Approve and Reject sit inside the kebab menu with 'View receipt' and 'Export'.",
+      "impact": "3 clicks per expense instead of 1; slower approval cycles for managers clearing 30+ items.",
+      "principles": [
+        "Fitts's law",
+        "Nielsen #7 Flexibility and efficiency"
+      ],
+      "severity": 2,
+      "severity_reason": "Frequent but not blocking.",
+      "effort": "S",
+      "confidence": "High",
+      "priority": "Next",
+      "recommendation": "Inline Approve / Reject on each row; floating bulk bar on multi-select; keep rare actions in the menu.",
+      "modern_alternative": "Keyboard shortcuts A / R with a visible hint in the row tooltip.",
+      "status": "confirmed",
+      "boxes": [
+        {
+          "screen": "S04",
+          "x": 90,
+          "y": 18,
+          "w": 7,
+          "h": 60
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "AI-drafted invoices can be sent without a review step",
+      "type": "UX",
+      "lens": "AI UX",
+      "screens": [
+        "S05"
+      ],
+      "location": "AI side panel — 'Generate & send' primary button",
+      "evidence": "The only primary action after entering a prompt is 'Generate & send'; there is no preview of line items or amounts.",
+      "impact": "Wrong amounts or recipients can reach customers; financial and reputational risk.",
+      "principles": [
+        "HAX G9 Support efficient correction",
+        "Nielsen #5 Error prevention"
+      ],
+      "severity": 4,
+      "severity_reason": "Money and external communication with no human check.",
+      "effort": "M",
+      "confidence": "High",
+      "priority": "Fix now",
+      "recommendation": "Split into 'Generate draft' → editable invoice with extracted fields highlighted → 'Send'. Show the data sources used (customer record, last invoice).",
+      "status": "confirmed"
+    },
+    {
+      "id": "F05",
+      "title": "Secondary text is likely too low-contrast to read comfortably",
+      "type": "UI",
+      "lens": "Accessibility",
+      "screens": [
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "location": "Timestamps, helper text and table meta rows (light grey on white)",
+      "evidence": "Secondary text appears around #A0A0A0 on #FFFFFF in the screenshots.",
+      "impact": "Low-vision users and anyone on a bright screen struggle to read dates and helper text.",
+      "principles": [
+        "WCAG 1.4.3 Contrast (minimum)"
+      ],
+      "severity": 2,
+      "severity_reason": "Systemic but secondary content.",
+      "effort": "S",
+      "confidence": "Medium",
+      "priority": "Next",
+      "recommendation": "Darken the secondary text token to at least #6B6B6B (≈5.3:1 on white) and apply it system-wide.",
+      "verify": "Sample the real CSS colour; screenshot compression may lighten it.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F06",
+      "title": "Systemic: lists show 'No data' instead of guiding the first action",
+      "type": "UX",
+      "lens": "States",
+      "screens": [
+        "S03",
+        "S04"
+      ],
+      "location": "Empty table body",
+      "evidence": "Empty states for invoices and approvals show only 'No data'.",
+      "impact": "New users don't know what to do next; activation stalls.",
+      "principles": [
+        "Nielsen #10 Help and documentation",
+        "Activation"
+      ],
+      "severity": 3,
+      "severity_reason": "Every new account hits it on the activation path.",
+      "effort": "S",
+      "confidence": "High",
+      "priority": "Fix now",
+      "recommendation": "Invoices: 'Send your first invoice in 2 minutes' + 'Create invoice' + 'Import from CSV'. Approvals: explain who submits expenses and offer 'Invite your team'.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F07",
+      "title": "Seat price isn't shown before adding a teammate",
+      "type": "UX",
+      "lens": "Trust & ethics",
+      "screens": [
+        "S06"
+      ],
+      "location": "Seats section — 'Add seat' button",
+      "evidence": "'Add seat' has no price or proration note; the plan card shows only the base price.",
+      "impact": "Admins get surprise charges, which erodes trust and creates billing tickets.",
+      "principles": [
+        "Nielsen #1 Visibility of system status",
+        "Transparent pricing"
+      ],
+      "severity": 2,
+      "severity_reason": "Infrequent action, but trust-damaging.",
+      "effort": "S",
+      "confidence": "High",
+      "priority": "Next",
+      "recommendation": "Label as 'Add seat — $12/month, prorated today: $7.40' and confirm the new total before charging.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F08",
+      "title": "Generic headline and emoji icons make the first screen feel templated",
+      "type": "UI",
+      "lens": "AI-slop",
+      "screens": [
+        "S01",
+        "S02"
+      ],
+      "location": "S01 headline; S02 setup checklist icons",
+      "evidence": "'Supercharge your finance team' headline; 🚀 📄 👥 emoji as checklist icons; identical KPI tiles with '+12.5%' pills.",
+      "impact": "Weakens brand distinctiveness and credibility for finance buyers who value precision.",
+      "principles": [
+        "Aesthetic–usability effect",
+        "Brand distinctiveness"
+      ],
+      "severity": 1,
+      "severity_reason": "Brand/trust polish, not a usability blocker.",
+      "effort": "S",
+      "confidence": "High",
+      "priority": "Later",
+      "recommendation": "Replace with a specific promise ('Get paid 9 days sooner'); use the product's icon set with labels; show real comparisons on KPI tiles.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F09",
+      "title": "Opportunity: let users find invoices by describing them",
+      "type": "UX",
+      "lens": "AI UX",
+      "screens": [
+        "S03"
+      ],
+      "location": "Filter bar",
+      "evidence": "Five separate filter dropdowns (customer, status, amount, date, currency).",
+      "impact": "Complex queries ('EU customers over €5k last quarter') take many steps.",
+      "principles": [
+        "Tesler's law"
+      ],
+      "severity": 0,
+      "severity_reason": "Opportunity, not a defect.",
+      "effort": "M",
+      "confidence": "Medium",
+      "priority": "Consider",
+      "recommendation": "Add a natural-language filter that converts to visible, editable filter chips.",
+      "ai_opportunity": "Natural-language query → structured filters.",
+      "status": "confirmed"
+    },
+    {
+      "id": "F10",
+      "title": "Customer names truncate with no way to see the full name",
+      "type": "UI",
+      "lens": "States",
+      "screens": [
+        "S03"
+      ],
+      "location": "Customer column",
+      "evidence": "Names cut at ~22 characters with an ellipsis ('Northwind Trading Comp…').",
+      "impact": "Similar customer names become indistinguishable with real data.",
+      "principles": [
+        "Recognition over recall"
+      ],
+      "severity": 2,
+      "severity_reason": "Common with real company names.",
+      "effort": "S",
+      "confidence": "Medium",
+      "priority": "Next",
+      "recommendation": "Allow the column to grow, wrap to 2 lines, or show the full name in a tooltip and on focus.",
+      "verify": "Check whether a tooltip already exists on hover.",
+      "status": "dropped",
+      "reviewer_note": "Tooltip exists in production — dropped."
+    }
+  ],
+  "strengths": [
+    {
+      "screen": "S02",
+      "title": "Setup checklist is persistent and progress is visible",
+      "why": "Supports finishing setup across sessions (goal-gradient). Keep it, but fix the icons (F08)."
+    },
+    {
+      "screen": "S03",
+      "title": "Amounts use tabular figures and are right-aligned",
+      "why": "Makes columns easy to compare — a detail many finance tools miss."
+    },
+    {
+      "screen": "S04",
+      "title": "Policy violations are flagged inline with the reason",
+      "why": "Approvers see why an expense needs attention without opening it."
+    }
+  ]
+}

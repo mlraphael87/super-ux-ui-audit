@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Super UX UI Audit findings file",
+  "type": "object",
+  "required": [
+    "meta",
+    "screens",
+    "findings"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "product",
+        "date",
+        "platform",
+        "inputs"
+      ],
+      "properties": {
+        "product": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "auditor": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "SaaS / web app",
+            "Website",
+            "Mobile app",
+            "Mixed"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "string"
+        },
+        "business_goal": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "scores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "slop_likelihood": {
+          "type": "string",
+          "enum": [
+            "Low",
+            "Medium",
+            "High",
+            "Not assessed"
+          ]
+        },
+        "slop_signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "include_slop": {
+          "type": "string",
+          "enum": [
+            "keep",
+            "reframe",
+            "drop"
+          ],
+          "description": "Reviewer's framing decision for the AI-slop section (default reframe)"
+        },
+        "include_consider": {
+          "type": "boolean",
+          "description": "Include 'Consider' ideas in the client report (default true)"
+        },
+        "first_impression": {
+          "type": "object",
+          "description": "Websites: 5-second test results. Keys: what, who, why, next, trust → {clear: bool, note: string}",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "clear": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[0-9]{2,3}[a-z]?$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "file name, URL or Figma frame"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "type",
+          "lens",
+          "screens",
+          "location",
+          "evidence",
+          "impact",
+          "severity",
+          "effort",
+          "confidence",
+          "priority",
+          "recommendation",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F[0-9]{2,3}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "UX",
+              "UI"
+            ]
+          },
+          "lens": {
+            "type": "string",
+            "enum": [
+              "Usability",
+              "Visual",
+              "Accessibility",
+              "Content",
+              "Navigation",
+              "Forms",
+              "States",
+              "Modern UX",
+              "AI UX",
+              "AI-slop",
+              "Conversion",
+              "Trust & ethics",
+              "Platform",
+              "Localisation"
+            ]
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "location": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "principles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "severity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "severity_reason": {
+            "type": "string"
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "S",
+              "M",
+              "L"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Low"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "Fix now",
+              "Next",
+              "Later",
+              "Consider"
+            ]
+          },
+          "recommendation": {
+            "type": "string"
+          },
+          "modern_alternative": {
+            "type": "string"
+          },
+          "ai_opportunity": {
+            "type": "string"
+          },
+          "verify": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed",
+              "changed",
+              "dropped"
+            ]
+          },
+          "reviewer_note": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "string",
+            "enum": [
+              "new",
+              "fixed",
+              "partly fixed",
+              "still open",
+              "regressed"
+            ],
+            "description": "Re-audit only: change since the previous audit"
+          },
+          "product": {
+            "type": "string",
+            "description": "Compare mode only: which product/version this finding belongs to"
+          },
+          "boxes": {
+            "type": "array",
+            "description": "Optional markers for annotate_screens.py, in % of image size",
+            "items": {
+              "type": "object",
+              "required": [
+                "screen",
+                "x",
+                "y",
+                "w",
+                "h"
+              ],
+              "properties": {
+                "screen": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "w": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "h": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "screen",
+          "title"
+        ],
+        "properties": {
+          "screen": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

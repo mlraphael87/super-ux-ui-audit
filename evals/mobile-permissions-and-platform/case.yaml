@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: mobile-permissions-and-platform
+expected_outcome: |
+  A mobile-focused draft audit that flags permission timing, the delayed paywall close as a deceptive pattern, tab bar problems, and the onboarding carousel, using mobile platform conventions, then stops at the designer checklist.

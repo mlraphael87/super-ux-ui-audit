@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builds-deliverables-after-confirm
+expected_outcome: |
+  A Markdown report and an Excel issue sheet built from the JSON, with dropped findings excluded and the slop section reframed as Distinctiveness.

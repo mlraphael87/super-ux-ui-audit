@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: url-text-only-limits
+expected_outcome: |
+  A quick-mode audit that states it only had page text (no visuals), skips visual lenses explicitly, avoids false-positive slop flags for sourced stats and named testimonials, and still ends with the designer checklist.
